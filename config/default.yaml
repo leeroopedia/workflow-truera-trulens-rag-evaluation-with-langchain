@@ -1,0 +1,78 @@
+# RAG Evaluation Configuration
+# Default settings for the TruLens RAG Evaluation workflow
+
+# --- Session ---
+session:
+  # Database backend: "sqlite" (local) or "postgres" or "snowflake"
+  database_backend: "sqlite"
+  # Path for SQLite database (only used when database_backend is "sqlite")
+  database_path: "default.sqlite"
+
+# --- Feedback Provider ---
+provider:
+  # Provider type: "openai", "azure_openai", or "litellm"
+  type: "openai"
+  # Model engine for LLM-as-judge evaluation
+  model_engine: "gpt-4o-mini"
+  # Rate limit in requests per minute (null for no limit)
+  rpm: null
+
+# --- RAG Triad Feedback Functions ---
+feedback:
+  # Context Relevance: measures how relevant each retrieved chunk is to the query
+  context_relevance:
+    enabled: true
+    use_cot_reasons: true
+    # Aggregation: "mean", "min", "max"
+    aggregation: "mean"
+
+  # Groundedness: checks if the answer is supported by the retrieved evidence
+  groundedness:
+    enabled: true
+    use_cot_reasons: true
+
+  # Answer Relevance: evaluates whether the answer addresses the original question
+  answer_relevance:
+    enabled: true
+    use_cot_reasons: true
+
+# --- Application ---
+app:
+  # Name for grouping experiments in the TruLens dashboard
+  app_name: "rag_evaluation_app"
+  # Version tag for comparing different configurations
+  app_version: "v1"
+  # Metadata tags for organizing experiments
+  metadata: {}
+
+# --- RAG Chain (example LangChain setup) ---
+rag_chain:
+  # OpenAI model for the generation LLM
+  llm_model: "gpt-4o-mini"
+  # Temperature for generation
+  llm_temperature: 0.0
+  # Embedding model for the vector store
+  embedding_model: "text-embedding-3-small"
+  # Number of documents to retrieve
+  retrieval_k: 4
+  # Chunk size for text splitting
+  chunk_size: 1000
+  # Chunk overlap for text splitting
+  chunk_overlap: 200
+
+# --- Evaluation ---
+evaluation:
+  # List of test queries to evaluate
+  test_queries:
+    - "What is retrieval-augmented generation?"
+    - "How does RAG improve LLM accuracy?"
+    - "What are the limitations of RAG?"
+  # Timeout in seconds for waiting on feedback results
+  feedback_timeout: 180
+
+# --- Dashboard ---
+dashboard:
+  # Port for the Streamlit dashboard
+  port: 8501
+  # Whether to force-kill any existing dashboard before launching
+  force: false
